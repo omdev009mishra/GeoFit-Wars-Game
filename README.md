@@ -1,43 +1,127 @@
-## GeoFitWARS
+<div align="center">
 
-GeoFitWARS is a location-based Android game where players capture territory by physically completing running loops. The app tracks GPS movement in real time, renders the route on Mapbox, validates the run with anti-cheat checks, and awards territory/XP when a loop is accepted by the backend.
+# 🗺️ GeoFitWARS
 
-### What it does
+**Capture the world. One run at a time.**
 
-- Tracks live runs with a foreground location service
-- Draws the player path and run state in a Jetpack Compose UI
-- Uses Mapbox for live map rendering
-- Validates loop distance, closure, speed, teleport jumps, spoofed GPS, and jitter patterns
-- Submits completed runs to a backend for territory capture and XP rewards
-- Receives real-time territory updates over Socket.IO
-- Includes faction, leaderboard, friends, and profile views
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Node.js](https://img.shields.io/badge/backend-Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Firebase](https://img.shields.io/badge/cloud-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Mapbox](https://img.shields.io/badge/maps-Mapbox-000000?style=for-the-badge&logo=mapbox&logoColor=white)](https://mapbox.com)
 
-### Tech stack
+> GeoFitWARS is a **location-based Android game** where players capture territory by physically completing running loops.  
+> Strap on your shoes — every run is a battle for your city.
 
-- Kotlin + Jetpack Compose
-- Hilt for dependency injection
-- Retrofit + OkHttp for REST APIs
-- Socket.IO for realtime events
-- Firebase services and Cloud Functions
-- Mapbox Maps SDK
-- Node.js backend with Express, PostgreSQL/PostGIS, Turf.js, and Socket.IO
+</div>
 
-### Project structure
+---
 
-- `app/` Android client
-- `GeofitWarsBackend/` Node/Express realtime game backend
-- `functions/` Firebase Cloud Functions for run validation support
+## 🎮 How It Works
 
-### Local setup
+GeoFitWARS turns your real-world runs into in-game territory captures. Go outside, run a closed loop, and watch the map fill in your color. Other players can contest your zones — so the more you run, the more you hold.
 
-1. Use JDK 17 and Android Studio with the Android SDK installed.
-2. Add the required secrets:
-   - `MAPBOX_ACCESS_TOKEN`
-   - `MAPBOX_DOWNLOAD_TOKEN`
-3. Make sure `app/google-services.json` is present for Firebase.
-4. Start the backend in `GeofitWarsBackend/` on `http://10.0.2.2:5000` for the Android emulator.
-5. Build the Android app with:
-
-```bash
-./gradlew assembleDebug
 ```
+🏃 You lace up → 📍 GPS tracks your path → 🔁 Loop detected
+     ↓
+🛡️ Anti-cheat validates the run → ✅ Run accepted
+     ↓
+🗺️ Territory captured → ⚡ XP awarded → 🏆 Leaderboard updated
+```
+
+---
+
+## ⚙️ Core Features
+
+| Feature | Description |
+|---|---|
+| 🛰️ **Live GPS Tracking** | A persistent foreground service continuously samples your location, drawing your path in real time with sub-second updates |
+| 🗺️ **Mapbox Rendering** | Your route and captured territories are rendered live on an interactive Mapbox map inside Jetpack Compose |
+| 🔁 **Loop Detection** | The app detects when your path closes back to the start point — only then is a run eligible for territory capture |
+| 🛡️ **Anti-Cheat Engine** | Every run is tested for invalid speed, GPS spoofing, teleport jumps, jitter patterns, and insufficient loop closure before submission |
+| 🏰 **Territory Capture** | Accepted loops are sent to the backend which uses PostGIS spatial queries to compute and assign the captured area |
+| ⚡ **XP & Rewards** | Completing runs earns XP. The amount scales with loop distance and contested territory difficulty |
+| 📡 **Realtime Updates** | Socket.IO pushes live territory changes to all connected players — you can watch the map shift as rivals run |
+| 👥 **Social Layer** | Factions, friends list, leaderboards, and player profiles give the game its competitive backbone |
+
+---
+
+## 🧱 Tech Stack
+
+### 📱 Android Client
+
+| Layer | Technology | Role |
+|---|---|---|
+| UI | Jetpack Compose | Declarative, reactive UI for all screens and map overlays |
+| Language | Kotlin | 100% Kotlin codebase with coroutines for async work |
+| DI | Hilt | Compile-time dependency injection across the app |
+| Networking | Retrofit + OkHttp | Typed REST API client with interceptor-based auth |
+| Realtime | Socket.IO Client | Receives live territory events pushed from the server |
+| Maps | Mapbox Maps SDK | Custom-styled maps, route rendering, territory polygon overlays |
+| Auth/Cloud | Firebase SDK | Authentication, Firestore, and remote config |
+
+### 🖥️ Backend
+
+| Layer | Technology | Role |
+|---|---|---|
+| Runtime | Node.js + Express | HTTP server handling run submissions and game state |
+| Database | PostgreSQL + PostGIS | Spatial storage and territory geometry queries |
+| Geo Logic | Turf.js | Server-side loop area calculation and spatial validation |
+| Realtime | Socket.IO | Broadcasts territory updates to all connected clients |
+| Validation | Firebase Cloud Functions | Serverless run validation support and trigger-based logic |
+
+---
+
+## 🗂️ Project Structure
+
+```
+GeoFitWARS/
+│
+├── 📁 app/                        ← Android client
+│   ├── src/main/
+│   │   ├── java/                  ← Kotlin source (features, services, DI)
+│   │   │   ├── location/          ← Foreground GPS service
+│   │   │   ├── map/               ← Mapbox rendering & route drawing
+│   │   │   ├── anticheat/         ← Run validation logic
+│   │   │   ├── faction/           ← Faction system
+│   │   │   ├── leaderboard/       ← Rankings
+│   │   │   └── profile/           ← User profile & XP
+│   │   └── res/                   ← Layouts, assets, map styles
+│   └── google-services.json       ← Firebase config (not committed)
+│
+├── 📁 GeofitWarsBackend/          ← Node.js game backend
+│   ├── routes/                    ← Express route handlers
+│   ├── services/                  ← Territory logic, run processing
+│   ├── db/                        ← PostgreSQL/PostGIS queries
+│   └── socket/                    ← Socket.IO event handlers
+│
+└── 📁 functions/                  ← Firebase Cloud Functions
+    └── src/                       ← Run validation triggers
+```
+
+---
+
+## 🛡️ Anti-Cheat Details
+
+The validation pipeline runs on every submitted run — both client-side (for fast feedback) and server-side (for enforcement):
+
+```
+Submitted Run
+      │
+      ├─ ❌ Loop not closed?         → Rejected (start/end too far apart)
+      ├─ ❌ Distance too short?       → Rejected (minimum loop size enforced)
+      ├─ ❌ Speed too high?           → Rejected (superhuman pace detected)
+      ├─ ❌ Teleport jump detected?   → Rejected (sudden GPS displacement)
+      ├─ ❌ GPS spoofing signals?     → Rejected (mock provider or signal flags)
+      ├─ ❌ Jitter pattern?           → Rejected (stationary noise mimicking movement)
+      │
+      └─ ✅ All checks pass          → Accepted → Territory + XP awarded
+```
+
+---
+
+<div align="center">
+
+*Built for runners. Designed for competition. Powered by real movement.*
+
+</div>
