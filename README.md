@@ -72,54 +72,6 @@ GeoFitWARS turns your real-world runs into in-game territory captures. Go outsid
 
 ---
 
-## 🗂️ Project Structure
-
-```
-GeoFitWARS/
-│
-├── 📁 app/                        ← Android client
-│   ├── src/main/
-│   │   ├── java/                  ← Kotlin source (features, services, DI)
-│   │   │   ├── location/          ← Foreground GPS service
-│   │   │   ├── map/               ← Mapbox rendering & route drawing
-│   │   │   ├── anticheat/         ← Run validation logic
-│   │   │   ├── faction/           ← Faction system
-│   │   │   ├── leaderboard/       ← Rankings
-│   │   │   └── profile/           ← User profile & XP
-│   │   └── res/                   ← Layouts, assets, map styles
-│   └── google-services.json       ← Firebase config (not committed)
-│
-├── 📁 GeofitWarsBackend/          ← Node.js game backend
-│   ├── routes/                    ← Express route handlers
-│   ├── services/                  ← Territory logic, run processing
-│   ├── db/                        ← PostgreSQL/PostGIS queries
-│   └── socket/                    ← Socket.IO event handlers
-│
-└── 📁 functions/                  ← Firebase Cloud Functions
-    └── src/                       ← Run validation triggers
-```
-
----
-
-## 🛡️ Anti-Cheat Details
-
-The validation pipeline runs on every submitted run — both client-side (for fast feedback) and server-side (for enforcement):
-
-```
-Submitted Run
-      │
-      ├─ ❌ Loop not closed?         → Rejected (start/end too far apart)
-      ├─ ❌ Distance too short?       → Rejected (minimum loop size enforced)
-      ├─ ❌ Speed too high?           → Rejected (superhuman pace detected)
-      ├─ ❌ Teleport jump detected?   → Rejected (sudden GPS displacement)
-      ├─ ❌ GPS spoofing signals?     → Rejected (mock provider or signal flags)
-      ├─ ❌ Jitter pattern?           → Rejected (stationary noise mimicking movement)
-      │
-      └─ ✅ All checks pass          → Accepted → Territory + XP awarded
-```
-
----
-
 <div align="center">
 
 *Built for runners. Designed for competition. Powered by real movement.*
